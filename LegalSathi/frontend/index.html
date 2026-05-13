@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LegalSathi AI — Legal Help for Every Indian</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & ROOT ─────────────────────────────────────────────── */
+:root {
+  --navy:#0A1628; --navy-light:#132040; --navy-mid:#0F1E38;
+  --gold:#C9A84C; --gold-light:#E8C97A;
+  --cream:#F5F0E8; --white:#FFFFFF;
+  --muted:#8A9BB5; --success:#2ECC8A;
+  --danger:#E85D5D; --warn:#F0A500;
+  --border:rgba(201,168,76,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--cream);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(circle at 15% 20%,rgba(201,168,76,0.07) 0%,transparent 45%),
+             radial-gradient(circle at 85% 80%,rgba(201,168,76,0.05) 0%,transparent 45%);
+  pointer-events:none;z-index:0}
+
+/* ── NAVBAR ──────────────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:200;
+  background:rgba(10,22,40,0.96);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:0 2.5rem;height:62px;
+  display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.logo-text{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--white)}
+.logo-text span{color:var(--gold)}
+.nav-tabs{display:flex;gap:4px}
+.nav-tab{padding:7px 16px;border-radius:8px;font-size:13px;font-weight:500;
+  color:var(--muted);border:none;background:transparent;cursor:pointer;transition:all 0.2s}
+.nav-tab:hover{color:var(--cream);background:rgba(255,255,255,0.05)}
+.nav-tab.active{color:var(--gold);background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.25)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-select{background:var(--navy-light);border:1px solid var(--border);
+  color:var(--cream);padding:6px 10px;border-radius:8px;font-size:13px;cursor:pointer;outline:none}
+.lang-select option{background:var(--navy-light)}
+
+/* ── PAGES ───────────────────────────────────────────────────── */
+.page{display:none;position:relative;z-index:1}
+.page.active{display:block}
+
+/* ── HERO ────────────────────────────────────────────────────── */
+.hero{text-align:center;padding:4rem 2rem 3rem;max-width:780px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;
+  background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);
+  color:var(--gold);font-size:11px;font-weight:500;
+  padding:5px 14px;border-radius:20px;margin-bottom:1.25rem;
+  letter-spacing:0.6px;text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4.5vw,48px);font-weight:700;line-height:1.2;
+  color:var(--white);margin-bottom:1rem}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{font-size:15px;color:var(--muted);line-height:1.7;font-weight:300}
+
+/* ── SEARCH BOX ──────────────────────────────────────────────── */
+.search-wrap{max-width:700px;margin:2rem auto 0;padding:0 1.5rem}
+.search-box{background:var(--navy-light);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;transition:border-color 0.3s,box-shadow 0.3s}
+.search-box:focus-within{border-color:rgba(201,168,76,0.55);box-shadow:0 0 0 3px rgba(201,168,76,0.07)}
+.search-textarea{width:100%;background:transparent;border:none;outline:none;
+  color:var(--cream);font-family:'DM Sans',sans-serif;font-size:15px;
+  font-weight:300;line-height:1.6;padding:18px 20px 14px;resize:none;min-height:90px}
+.search-textarea::placeholder{color:var(--muted)}
+.search-footer{display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px 14px 20px;border-top:1px solid var(--border);gap:10px}
+.search-actions{display:flex;gap:8px;align-items:center}
+.mic-btn{width:38px;height:38px;border-radius:50%;
+  background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);
+  color:var(--gold);font-size:16px;cursor:pointer;transition:all 0.2s;
+  display:flex;align-items:center;justify-content:center}
+.mic-btn:hover{background:rgba(201,168,76,0.22)}
+.mic-btn.listening{background:rgba(232,93,93,0.2);border-color:var(--danger);
+  color:var(--danger);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.go-btn{display:flex;align-items:center;gap:7px;
+  background:var(--gold);color:var(--navy);border:none;border-radius:10px;
+  padding:9px 20px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;
+  cursor:pointer;transition:all 0.2s}
+.go-btn:hover{background:var(--gold-light);transform:translateY(-1px)}
+.go-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+
+/* ── VOICE STATUS ────────────────────────────────────────────── */
+.voice-status{text-align:center;font-size:13px;color:var(--danger);
+  padding:6px;display:none}
+.voice-status.show{display:block}
+
+/* ── SAMPLE CHIPS ────────────────────────────────────────────── */
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  max-width:700px;margin:1.25rem auto 0;padding:0 1.5rem}
+.chip{padding:6px 14px;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);border-radius:20px;
+  font-size:12px;color:var(--muted);cursor:pointer;transition:all 0.2s}
+.chip:hover{background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.3);color:var(--gold-light)}
+
+/* ── STATS ───────────────────────────────────────────────────── */
+.stats{display:flex;justify-content:center;gap:2.5rem;
+  padding:1.75rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  margin:2.5rem 0}
+.stat{text-align:center}
+.stat-n{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--gold)}
+.stat-l{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:0.3px}
+
+/* ── LOADING ─────────────────────────────────────────────────── */
+.loader-wrap{display:none;text-align:center;padding:3rem 2rem;
+  position:relative;z-index:1}
+.loader-wrap.show{display:block}
+.spinner{width:42px;height:42px;border:2px solid rgba(201,168,76,0.15);
+  border-top-color:var(--gold);border-radius:50%;
+  animation:spin 0.8s linear infinite;margin:0 auto 1.2rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-txt{font-size:14px;color:var(--muted)}
+.loader-sub{font-size:12px;color:var(--muted);margin-top:5px;opacity:0.6}
+
+/* ── RESULTS ─────────────────────────────────────────────────── */
+.results{display:none;max-width:880px;margin:0 auto;padding:0 1.5rem 4rem}
+.results.show{display:block}
+.res-header{display:flex;align-items:center;gap:10px;
+  margin-bottom:1.25rem;padding-bottom:0.9rem;border-bottom:1px solid var(--border)}
+.res-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:var(--white)}
+.badge{background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);
+  color:var(--gold);font-size:11px;padding:3px 10px;border-radius:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.card{background:var(--navy-light);border:1px solid var(--border);
+  border-radius:13px;padding:1.15rem;
+  animation:up 0.4s ease forwards;opacity:0}
+.card:nth-child(1){animation-delay:.05s}.card:nth-child(2){animation-delay:.1s}
+.card:nth-child(3){animation-delay:.15s}.card:nth-child(4){animation-delay:.2s}
+.card:nth-child(5){animation-delay:.25s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.card.full{grid-column:1/-1}
+.card.hi{border-color:rgba(201,168,76,0.4)}
+.ch{display:flex;align-items:center;gap:9px;
+  margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
+.ci{width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ct{font-size:12px;font-weight:500;color:var(--white)}
+.cs{font-size:11px;color:var(--muted);margin-top:1px}
+.ipc-tag{display:inline-block;
+  background:rgba(10,22,40,0.8);border:1px solid rgba(201,168,76,0.3);
+  color:var(--gold);font-size:11px;font-weight:500;padding:4px 10px;border-radius:7px;margin:2px}
+.bns-tag{display:inline-block;
+  background:rgba(46,204,138,0.07);border:1px solid rgba(46,204,138,0.28);
+  color:var(--success);font-size:11px;font-weight:500;padding:4px 10px;border-radius:7px;margin:2px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;
+  padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px}
+.row:last-child{border-bottom:none}
+.rl{color:var(--muted)}.rv{color:var(--cream);text-align:right;max-width:55%}
+.sev-wrap{margin-top:10px}
+.sev-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px}
+.sev-track{height:4px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden}
+.sev-fill{height:100%;border-radius:2px;transition:width 1.2s ease}
+.ri{display:flex;gap:9px;padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:var(--cream);line-height:1.5}
+.ri:last-child{border-bottom:none}
+.rdot{width:5px;height:5px;border-radius:50%;background:var(--success);margin-top:5px;flex-shrink:0}
+.si{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.si:last-child{border-bottom:none}
+.snum{width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy);
+  font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px}
+.st{font-size:12px;font-weight:500;color:var(--white);margin-bottom:2px}
+.sd{font-size:11px;color:var(--muted);line-height:1.5}
+.case-i{padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.case-i:last-child{border-bottom:none}
+.case-a{font-size:12px;font-weight:500;color:var(--gold);text-decoration:none}
+.case-a:hover{color:var(--gold-light)}
+.case-m{font-size:11px;color:var(--muted);margin:2px 0}
+.case-s{font-size:11px;color:rgba(245,240,232,0.55);line-height:1.5}
+.cases-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.25rem}
+.expl{font-size:13px;color:var(--cream);line-height:1.8;font-weight:300}
+.hlbox{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.hl-chip{padding:6px 14px;background:rgba(232,93,93,0.1);
+  border:1px solid rgba(232,93,93,0.3);border-radius:8px;
+  font-size:12px;color:#F09595}
+.hl-chip span{font-weight:600;color:#E85D5D}
+.speak-btn{background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.25);
+  color:var(--gold);padding:5px 12px;border-radius:7px;font-size:11px;
+  cursor:pointer;margin-left:auto;transition:all 0.2s}
+.speak-btn:hover{background:rgba(201,168,76,0.22)}
+
+/* ── TOOL PAGES ─────────────────────────────────────────────── */
+.tool-wrap{max-width:820px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.tool-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;
+  color:var(--white);margin-bottom:.4rem}
+.tool-sub{font-size:13px;color:var(--muted);margin-bottom:1.5rem}
+.tool-area{width:100%;min-height:180px;background:var(--navy-light);
+  border:1px solid var(--border);border-radius:12px;
+  color:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px;
+  font-weight:300;line-height:1.6;padding:16px 18px;resize:vertical;outline:none}
+.tool-area:focus{border-color:rgba(201,168,76,0.5)}
+.tool-area::placeholder{color:var(--muted)}
+.tool-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;
+  background:var(--gold);color:var(--navy);border:none;border-radius:10px;
+  padding:10px 24px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;
+  cursor:pointer;transition:all 0.2s}
+.tool-btn:hover{background:var(--gold-light);transform:translateY(-1px)}
+.tool-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.tool-results{margin-top:1.5rem;display:none}
+.tool-results.show{display:block}
+
+/* Contract risk colors */
+.risk-high{color:var(--danger);font-weight:500}
+.risk-med{color:var(--warn);font-weight:500}
+.risk-low{color:var(--success);font-weight:500}
+.clause-card{background:var(--navy-mid);border:1px solid var(--border);
+  border-radius:10px;padding:1rem;margin-bottom:10px}
+.clause-card.high{border-left:3px solid var(--danger)}
+.clause-card.medium{border-left:3px solid var(--warn)}
+.clause-card.low{border-left:3px solid var(--success)}
+.clause-title{font-size:13px;font-weight:500;color:var(--white);margin-bottom:6px}
+.clause-why{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:4px}
+.clause-sug{font-size:12px;color:rgba(201,168,76,0.8);font-style:italic}
+
+/* Summary results */
+.sum-card{background:var(--navy-light);border:1px solid var(--border);border-radius:12px;padding:1.1rem;margin-bottom:10px}
+.sum-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.sum-val{font-size:13px;color:var(--cream);line-height:1.6}
+.kp-item{display:flex;gap:8px;padding:6px 0;font-size:13px;color:var(--cream);
+  border-bottom:1px solid rgba(255,255,255,0.05)}
+.kp-item:last-child{border-bottom:none}
+
+/* ── STATUS MSG ──────────────────────────────────────────────── */
+.status{display:none;padding:9px 14px;border-radius:9px;font-size:12px;
+  margin:8px 0;align-items:center;gap:8px}
+.status.err{display:flex;background:rgba(232,93,93,0.1);border:1px solid rgba(232,93,93,0.3);color:#F09595}
+.status.ok{display:flex;background:rgba(46,204,138,0.1);border:1px solid rgba(46,204,138,0.3);color:var(--success)}
+
+/* ── FOOTER ──────────────────────────────────────────────────── */
+footer{position:relative;z-index:1;text-align:center;
+  padding:1.75rem;border-top:1px solid var(--border);
+  font-size:11px;color:var(--muted)}
+footer a{color:var(--gold);text-decoration:none}
+
+/* ── SCROLLBAR ───────────────────────────────────────────────── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:rgba(201,168,76,0.18);border-radius:3px}
+
+@media(max-width:620px){
+  nav{padding:0 1rem}
+  .nav-tabs{display:none}
+  .grid{grid-template-columns:1fr}
+  .cases-grid{grid-template-columns:1fr}
+  .stats{gap:1.25rem;padding:1.25rem}
+}
+
+/* FILE UPLOAD */
+.upload-area {
+  border: 2px dashed var(--gold);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: rgba(201,168,76,0.04);
+  margin-bottom: 6px;
+}
+.upload-area:hover { background: rgba(201,168,76,0.09); }
+.upload-area.drag { background: rgba(201,168,76,0.15); border-color: var(--gold-light); }
+.upload-icon { font-size: 36px; margin-bottom: 8px; }
+.upload-text { font-size: 14px; font-weight: 500; color: var(--cream); margin-bottom: 4px; }
+.upload-sub { font-size: 12px; color: var(--muted); }
+.file-selected {
+  display: flex; align-items: center;
+  background: rgba(46,204,138,0.1);
+  border: 1px solid rgba(46,204,138,0.3);
+  border-radius: 9px; padding: 8px 14px;
+  font-size: 13px; color: var(--success);
+  margin-bottom: 8px;
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ──────────────────────────────────────────────────── -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon">⚖️</div>
+    <span class="logo-text">Legal<span>Sathi</span> AI</span>
+  </a>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home',this)">🏠︎ Legal Help</button>
+    <button class="nav-tab" onclick="showPage('summarize',this)">📄 Summarizer</button>
+    <button class="nav-tab" onclick="showPage('contract',this)">📋 Contract Analyzer</button>
+  </div>
+  <div class="nav-right">
+    <select class="lang-select" id="globalLang" onchange="updateLang()">
+      <option value="en">🇬🇧 English</option>
+      <option value="hi">🇮🇳 हिंदी</option>
+      <option value="bn">বাংলা</option>
+      <option value="te">తెలుగు</option>
+      <option value="mr">मराठी</option>
+      <option value="ta">தமிழ்</option>
+      <option value="gu">ગુજરાતી</option>
+      <option value="kn">ಕನ್ನಡ</option>
+      <option value="ml">മലയാളം</option>
+      <option value="pa">ਪੰਜਾਬੀ</option>
+      <option value="or">ଓଡ଼ିଆ</option>
+      <option value="ur">اردو</option>
+    </select>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- PAGE 1: LEGAL HELP                                          -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-badge">🇮🇳 Made for India · AI + Indian Kanoon · All Languages</div>
+    <h1>Legal help for every<br><em>common Indian</em></h1>
+    <p>Describe your problem by typing or speaking in any Indian language.<br>
+       Get IPC/BNS sections, your rights, and exact next steps — instantly & free.</p>
+  </section>
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <div class="search-box">
+      <textarea class="search-textarea" id="queryInput" rows="3"
+        placeholder="Type or speak your legal problem... Example: My landlord is not returning my security deposit."></textarea>
+      <div class="search-footer">
+        <div class="search-actions">
+          <button class="mic-btn" id="micBtn" onclick="toggleVoice()" title="Speak your problem">🎤</button>
+          <span style="font-size:11px;color:var(--muted)" id="micHint">Tap mic to speak</span>
+        </div>
+        <button class="go-btn" id="goBtn" onclick="analyze()">🔍 Get Legal Help</button>
+        <button class="mic-btn" onclick="window.speechSynthesis.cancel()" title="Stop speaking" style="margin-left:6px">⏹️</button>
+      </div>
+    </div>
+    <div class="voice-status" id="voiceStatus">🎤 Listening... speak now</div>
+    <div class="status" id="homeStatus"></div>
+  </div>
+
+  <div style="text-align:center;margin-top:10px">
+  <button onclick="window.speechSynthesis.cancel()"
+    style="background:rgba(232,93,93,0.15);
+           border:1px solid rgba(232,93,93,0.4);
+           color:#E85D5D;padding:8px 20px;
+           border-radius:20px;font-size:13px;
+           cursor:pointer">
+    ⏹️ Stop Voice
+  </button>
+   </div>
+
+
+  <!-- CHIPS -->
+  <div class="chips">
+    <div class="chip" onclick="setQ('Neighbour hit me and broke my arm')">🤜 Assault</div>
+    <div class="chip" onclick="setQ('Someone stole my mobile phone')">📱 Theft</div>
+    <div class="chip" onclick="setQ('Employer not paying salary for 3 months')">💰 Salary issue</div>
+    <div class="chip" onclick="setQ('Landlord locked my house without notice')">🏠 Landlord dispute</div>
+    <div class="chip" onclick="setQ('Being blackmailed online with my photos')">🔒 Blackmail</div>
+    <div class="chip" onclick="setQ('Cheated while buying product online')">🛒 Online fraud</div>
+    <div class="chip" onclick="setQ('Husband is physically abusing me')">🆘 Domestic violence</div>
+    <div class="chip" onclick="setQ('Police not filing my FIR')">👮 FIR refused</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="stat-n">3Cr+</div><div class="stat-l">Legal Documents</div></div>
+    <div class="stat"><div class="stat-n">511+</div><div class="stat-l">IPC Sections</div></div>
+    <div class="stat"><div class="stat-n">12+</div><div class="stat-l">Indian Languages</div></div>
+    <div class="stat"><div class="stat-n">Free</div><div class="stat-l">Always Free</div></div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loader-wrap" id="homeLoader">
+    <div class="spinner"></div>
+    <div class="loader-txt">Analyzing your legal problem...</div>
+    <div class="loader-sub">Connecting to Indian Kanoon · Identifying IPC/BNS sections</div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results" id="homeResults"></div>
+
+</div><!-- end page-home -->
+
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- PAGE 2: DOCUMENT SUMMARIZER                                 -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-summarize">
+  <div class="tool-wrap">
+    <div class="tool-title">📄 Legal Document Summarizer</div>
+    <div class="tool-sub">Paste any legal document — FIR, court judgment, legal notice, agreement — and get a simple summary in your language.</div>
+    <!-- FILE UPLOAD AREA -->
+<div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()"
+  ondragover="event.preventDefault();this.classList.add('drag')"
+  ondragleave="this.classList.remove('drag')"
+  ondrop="handleDrop(event)">
+  <div class="upload-icon">📂</div>
+  <div class="upload-text">Click to upload or drag & drop your file</div>
+  <div class="upload-sub">Supports PDF, Word (.docx), Text (.txt) files</div>
+  <input type="file" id="fileInput" accept=".txt,.pdf,.docx"
+    style="display:none" onchange="handleFile(event)">
+</div>
+
+<div class="file-selected" id="fileSelected" style="display:none">
+  <span id="fileName">No file selected</span>
+  <button onclick="clearFile()" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:16px;margin-left:8px">✕</button>
+</div>
+
+<div style="text-align:center;color:var(--muted);font-size:13px;margin:10px 0">— OR —</div>
+
+<textarea class="tool-area" id="sumInput"
+  placeholder="Paste your legal document text here directly...&#10;&#10;Example: FIR text, court order, legal notice, rental agreement..."></textarea>
+
+    
+
+    <div class="status" id="sumStatus"></div>
+    <button class="tool-btn" id="sumBtn" onclick="summarizeDoc()">📄 Summarize Document</button>
+
+    <div class="loader-wrap" id="sumLoader" style="padding:1.5rem 0">
+      <div class="spinner"></div>
+      <div class="loader-txt">Reading your document...</div>
+    </div>
+
+    <div class="tool-results" id="sumResults"></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- PAGE 3: CONTRACT ANALYZER                                   -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-contract">
+  <div class="tool-wrap">
+    <div class="tool-title">📋 Contract Clause Risk Analyzer</div>
+    <div class="tool-sub">Paste any contract — rental, employment, service, sale — and find risky clauses before you sign.</div>
+
+    <textarea class="tool-area" id="contractInput"
+      placeholder="Paste your contract here...&#10;&#10;Example: Rental agreement, employment contract, service agreement, sale deed..."></textarea>
+
+    <div class="status" id="contractStatus"></div>
+    <button class="tool-btn" id="contractBtn" onclick="analyzeContract()">📋 Analyze Contract</button>
+
+    <div class="loader-wrap" id="contractLoader" style="padding:1.5rem 0">
+      <div class="spinner"></div>
+      <div class="loader-txt">Analyzing contract clauses...</div>
+    </div>
+
+    <div class="tool-results" id="contractResults"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>LegalSathi AI · Indian Kanoon API · Not a substitute for professional legal advice</p>
+  <p style="margin-top:5px">
+    <a href="https://indiankanoon.org" target="_blank">indiankanoon.org</a> ·
+    Emergency: <strong style="color:var(--gold)">100</strong> Police ·
+    <strong style="color:var(--gold)">1091</strong> Women ·
+    <strong style="color:var(--gold)">15100</strong> Legal Aid
+  </p>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// CONFIG — Change this to your backend URL
+// ══════════════════════════════════════════════════════════════
+const API = "http://127.0.0.1:8000";
+
+// ── PAGE NAV ──────────────────────────────────────────────────
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── LANGUAGE ──────────────────────────────────────────────────
+let currentLang = 'en';
+function updateLang() {
+  currentLang = document.getElementById('globalLang').value;
+  const placeholders = {
+    en: 'Type or speak your legal problem...',
+    hi: 'अपनी कानूनी समस्या यहाँ लिखें या बोलें...',
+    bn: 'আপনার আইনি সমস্যা এখানে লিখুন...',
+    te: 'మీ చట్టపరమైన సమస్యను ఇక్కడ టైప్ చేయండి...',
+    mr: 'आपली कायदेशीर समस्या येथे लिहा...',
+    ta: 'உங்கள் சட்டப் பிரச்சனையை இங்கே தட்டச்சு செய்யுங்கள்...',
+    gu: 'તમારી કાનૂની સમસ્યા અહીં ટાઈપ કરો...',
+    kn: 'ನಿಮ್ಮ ಕಾನೂನು ಸಮಸ್ಯೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ...',
+    ml: 'നിങ്ങളുടെ നിയമ പ്രശ്നം ഇവിടെ ടൈപ്പ് ചെയ്യുക...',
+    pa: 'ਆਪਣੀ ਕਾਨੂੰਨੀ ਸਮੱਸਿਆ ਇੱਥੇ ਟਾਈਪ ਕਰੋ...',
+    or: 'ଆପଣଙ୍କ ଆଇନଗତ ସମସ୍ୟା ଏଠାରେ ଟାଇପ୍ କରନ୍ତୁ...',
+    ur: 'اپنا قانونی مسئلہ یہاں لکھیں...'
+  };
+  document.getElementById('queryInput').placeholder = placeholders[currentLang] || placeholders.en;
+}
+
+// ── VOICE INPUT ───────────────────────────────────────────────
+let recognition = null;
+let isListening = false;
+
+const langCodes = {
+  en:'en-IN', hi:'hi-IN', bn:'bn-IN', te:'te-IN', mr:'mr-IN',
+  ta:'ta-IN', gu:'gu-IN', kn:'kn-IN', ml:'ml-IN', pa:'pa-IN',
+  or:'or-IN', ur:'ur-IN'
+};
+
+function toggleVoice() {
+  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    showStatus('homeStatus', '❌ Voice not supported in this browser. Use Chrome.', 'err');
+    return;
+  }
+  if (isListening) {
+    recognition.stop();
+    stopListening();
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SR();
+  recognition.lang = langCodes[currentLang] || 'hi-IN';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = () => {
+    isListening = true;
+    document.getElementById('micBtn').classList.add('listening');
+    document.getElementById('micBtn').textContent = '🔴';
+    document.getElementById('voiceStatus').classList.add('show');
+    document.getElementById('micHint').textContent = 'Listening...';
+  };
+
+  recognition.onresult = (e) => {
+    const txt = e.results[0][0].transcript;
+    document.getElementById('queryInput').value = txt;
+    stopListening();
+    analyze();
+  };
+
+  recognition.onerror = (e) => {
+    stopListening();
+    showStatus('homeStatus', '❌ Voice error: ' + e.error + '. Try again.', 'err');
+  };
+
+  recognition.onend = () => stopListening();
+  recognition.start();
+}
+
+function stopListening() {
+  isListening = false;
+  const mb = document.getElementById('micBtn');
+  mb.classList.remove('listening');
+  mb.textContent = '🎤';
+  document.getElementById('voiceStatus').classList.remove('show');
+  document.getElementById('micHint').textContent = 'Tap mic to speak';
+}
+
+// ── TEXT TO SPEECH ────────────────────────────────────────────
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = langCodes[currentLang] || 'hi-IN';
+  u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
+
+// ── HELPERS ───────────────────────────────────────────────────
+function setQ(text) {
+  document.getElementById('queryInput').value = text;
+  analyze();
+}
+
+function showStatus(id, msg, type) {
+  const el = document.getElementById(id);
+  el.className = 'status ' + type;
+  el.textContent = msg;
+  if (type === 'ok') setTimeout(() => el.className = 'status', 3000);
+}
+
+function loader(id, show) {
+  document.getElementById(id).classList[show ? 'add' : 'remove']('show');
+}
+
+// ── ROUTE 1: ANALYZE LEGAL PROBLEM ───────────────────────────
+async function analyze() {
+  const q = document.getElementById('queryInput').value.trim();
+  if (!q) { showStatus('homeStatus', '⚠️ Please describe your legal problem.', 'err'); return; }
+
+  const btn = document.getElementById('goBtn');
+  btn.disabled = true; btn.textContent = '⏳ Analyzing...';
+  document.getElementById('homeStatus').className = 'status';
+  document.getElementById('homeResults').classList.remove('show');
+  loader('homeLoader', true);
+
+  try {
+    const res = await fetch(`${API}/analyze`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ problem: q, language: currentLang })
+    });
+    if (!res.ok) { const e = await res.json(); throw new Error(e.detail); }
+    const { data } = await res.json();
+    renderAnalysis(q, data);
+    showStatus('homeStatus', '✅ Analysis complete!', 'ok');
+  } catch (err) {
+    loader('homeLoader', false);
+    showStatus('homeStatus', `❌ ${err.message}. Is the backend running? (uvicorn main:app --reload)`, 'err');
+  }
+  btn.disabled = false; btn.textContent = '🔍 Get Legal Help';
+}
+
+function renderAnalysis(q, d) {
+  loader('homeLoader', false);
+  const sc = d.severity === 'High' ? '#E85D5D' : d.severity === 'Medium' ? '#F0A500' : '#2ECC8A';
+  const score = Math.min(100, Math.max(0, d.severity_score || 0));
+  const ku = `https://indiankanoon.org/search/?formInput=${encodeURIComponent(d.kanoon_search_query || q)}`;
+
+  const html = `
+    <div class="res-header">
+      <span class="res-title">Legal Analysis</span>
+      <span class="badge">${d.crime_type}</span>
+      <span style="margin-left:auto;font-size:12px;color:${sc};font-weight:500">${d.severity} Severity</span>
+      <button class="speak-btn" onclick="speak('${(d.simple_explanation||'').replace(/'/g,"\\'")}')">🔊 Listen</button>
+    </div>
+
+    <div class="grid">
+
+      <div class="card full hi">
+        <div class="ch">
+          <div class="ci" style="background:rgba(201,168,76,0.15)">📋</div>
+          <div><div class="ct">What This Means Legally</div><div class="cs">Simple explanation</div></div>
+        </div>
+        <p class="expl">${d.simple_explanation}</p>
+        <div class="sev-wrap">
+          <div class="sev-lbl"><span>Severity</span><span style="color:${sc}">${d.severity} (${score}%)</span></div>
+          <div class="sev-track"><div class="sev-fill" style="width:${score}%;background:${sc}"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch">
+          <div class="ci" style="background:rgba(201,168,76,0.12)">📖</div>
+          <div><div class="ct">Applicable Sections</div><div class="cs">IPC + BNS 2023</div></div>
+        </div>
+        <div style="margin-bottom:10px">
+          ${(d.ipc_sections||[]).map(s=>`<span class="ipc-tag">${s.section}</span>`).join('')}
+          ${(d.bns_sections||[]).map(s=>`<span class="bns-tag">${s.section}</span>`).join('')}
+        </div>
+        ${(d.ipc_sections||[]).map(s=>`
+          <div class="row">
+            <span class="rl">${s.section} — ${s.title}</span>
+            <span class="rv">${s.punishment}</span>
+          </div>`).join('')}
+      </div>
+
+      <div class="card">
+        <div class="ch">
+          <div class="ci" style="background:rgba(46,204,138,0.12)">🛡️</div>
+          <div><div class="ct">Your Legal Rights</div><div class="cs">In simple language</div></div>
+        </div>
+        ${(d.your_rights||[]).map(r=>`
+          <div class="ri"><div class="rdot"></div><span>${r}</span></div>`).join('')}
+      </div>
+
+      <div class="card">
+        <div class="ch">
+          <div class="ci" style="background:rgba(240,165,0,0.12)">📋</div>
+          <div><div class="ct">What To Do Next</div><div class="cs">Step by step</div></div>
+        </div>
+        ${(d.next_steps||[]).map((s,i)=>`
+          <div class="si">
+            <div class="snum">${i+1}</div>
+            <div><div class="st">${s.step}</div><div class="sd">${s.detail}</div></div>
+          </div>`).join('')}
+      </div>
+
+      ${(d.helplines||[]).length ? `
+      <div class="card full">
+        <div class="ch">
+          <div class="ci" style="background:rgba(232,93,93,0.12)">📞</div>
+          <div><div class="ct">Emergency Helplines</div><div class="cs">Call immediately if needed</div></div>
+        </div>
+        <div class="hlbox">
+          ${d.helplines.map(h=>`<div class="hl-chip">${h.name}: <span>${h.number}</span></div>`).join('')}
+        </div>
+      </div>` : ''}
+
+      <div class="card full">
+        <div class="ch">
+          <div class="ci" style="background:rgba(138,155,181,0.15)">🏛️</div>
+          <div><div class="ct">Similar Court Cases</div><div class="cs">Indian Kanoon database</div></div>
+          <a href="${ku}" target="_blank" style="margin-left:auto;font-size:11px;color:var(--gold);text-decoration:none">View all →</a>
+        </div>
+        <div class="cases-grid">
+          ${(d.similar_cases||[]).map(c=>`
+            <div class="case-i">
+              <a class="case-a" href="https://indiankanoon.org/doc/${c.doc_id||''}" target="_blank">${c.title}</a>
+              <div class="case-m">${c.court} · ${c.year}</div>
+              <div class="case-s">${c.summary}</div>
+            </div>`).join('')}
+        </div>
+      </div>
+
+    </div>`;
+
+  document.getElementById('homeResults').innerHTML = html;
+  document.getElementById('homeResults').classList.add('show');
+  document.getElementById('homeResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // AUTO SPEAK RESULT for uneducated people 🔊
+  const speakText =
+    "Legal analysis complete. " +
+    (d.crime_type ? "Crime type: " + d.crime_type + ". " : "") +
+    (d.simple_explanation ? d.simple_explanation + ". " : "") +
+    "Your rights are: " + (d.your_rights || []).join(". ") + ". " +
+    "Next steps: " + (d.next_steps || []).map(s => s.step + ": " + s.detail).join(". ");
+  autoSpeak(speakText);
+
+}
+
+
+// ── ROUTE 2: SUMMARIZE DOCUMENT ──────────────────────────────
+async function summarizeDoc() {
+  const text = document.getElementById('sumInput').value.trim();
+  if (!text) { showStatus('sumStatus', '⚠️ Please paste your document.', 'err'); return; }
+
+  const btn = document.getElementById('sumBtn');
+  btn.disabled = true; btn.textContent = '⏳ Summarizing...';
+  document.getElementById('sumResults').classList.remove('show');
+  loader('sumLoader', true);
+
+  try {
+    const res = await fetch(`${API}/summarize`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ document_text: text, language: currentLang })
+    });
+    if (!res.ok) { const e = await res.json(); throw new Error(e.detail); }
+    const { data } = await res.json();
+    renderSummary(data);
+  } catch (err) {
+    loader('sumLoader', false);
+    showStatus('sumStatus', `❌ ${err.message}`, 'err');
+  }
+  btn.disabled = false; btn.textContent = '📄 Summarize Document';
+}
+
+function renderSummary(d) {
+  loader('sumLoader', false);
+  const uc = d.urgency === 'High' ? '#E85D5D' : d.urgency === 'Medium' ? '#F0A500' : '#2ECC8A';
+  const html = `
+    <div class="sum-card">
+      <div class="sum-label">Document Type</div>
+      <div class="sum-val" style="font-weight:500;color:var(--gold)">${d.document_type}</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Summary</div>
+      <div class="sum-val">${d.brief_summary}</div>
+      <button class="speak-btn" style="margin-top:8px;display:inline-flex"
+        onclick="speak('${(d.brief_summary||'').replace(/'/g,"\\'")}')">🔊 Listen</button>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Key Points</div>
+      ${(d.key_points||[]).map((p,i)=>`
+        <div class="kp-item"><span style="color:var(--gold);font-weight:600;margin-right:8px">${i+1}</span>${p}</div>`).join('')}
+    </div>
+    <div class="grid">
+      <div class="sum-card">
+        <div class="sum-label">Parties Involved</div>
+        ${(d.parties_involved||[]).map(p=>`<div class="kp-item">${p}</div>`).join('')}
+      </div>
+      <div class="sum-card">
+        <div class="sum-label">Important Dates</div>
+        ${(d.important_dates||[]).map(p=>`<div class="kp-item">${p}</div>`).join('')}
+      </div>
+    </div>
+    <div class="sum-card" style="border-color:${uc}55">
+      <div class="sum-label">Action Required <span style="color:${uc};font-weight:600">(${d.urgency} urgency)</span></div>
+      <div class="sum-val">${d.action_required}</div>
+    </div>
+    ${(d.legal_sections_mentioned||[]).length ? `
+    <div class="sum-card">
+      <div class="sum-label">Legal Sections Mentioned</div>
+      <div style="margin-top:4px">${d.legal_sections_mentioned.map(s=>`<span class="ipc-tag">${s}</span>`).join('')}</div>
+    </div>` : ''}`;
+
+  document.getElementById('sumResults').innerHTML = html;
+  document.getElementById('sumResults').classList.add('show');
+}
+
+
+// ── ROUTE 3: CONTRACT ANALYZER ───────────────────────────────
+async function analyzeContract() {
+  const text = document.getElementById('contractInput').value.trim();
+  if (!text) { showStatus('contractStatus', '⚠️ Please paste your contract.', 'err'); return; }
+
+  const btn = document.getElementById('contractBtn');
+  btn.disabled = true; btn.textContent = '⏳ Analyzing...';
+  document.getElementById('contractResults').classList.remove('show');
+  loader('contractLoader', true);
+
+  try {
+    const res = await fetch(`${API}/analyze-contract`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contract_text: text, language: currentLang })
+    });
+    if (!res.ok) { const e = await res.json(); throw new Error(e.detail); }
+    const { data } = await res.json();
+    renderContract(data);
+  } catch (err) {
+    loader('contractLoader', false);
+    showStatus('contractStatus', `❌ ${err.message}`, 'err');
+  }
+  btn.disabled = false; btn.textContent = '📋 Analyze Contract';
+}
+
+function renderContract(d) {
+  loader('contractLoader', false);
+  const oc = d.overall_risk === 'High' ? '#E85D5D' : d.overall_risk === 'Medium' ? '#F0A500' : '#2ECC8A';
+  const os = Math.min(100, Math.max(0, d.overall_risk_score || 0));
+
+  const html = `
+    <div class="sum-card" style="border-color:${oc}55">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div>
+          <div class="sum-label">Contract Type</div>
+          <div class="sum-val" style="font-weight:500;color:var(--gold)">${d.contract_type}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="sum-label">Overall Risk</div>
+          <div style="font-size:16px;font-weight:600;color:${oc}">${d.overall_risk} (${os}%)</div>
+        </div>
+      </div>
+      <div class="sev-track"><div class="sev-fill" style="width:${os}%;background:${oc}"></div></div>
+      <div class="sum-val" style="margin-top:10px">${d.summary}</div>
+    </div>
+
+    <div class="sum-card">
+      <div class="sum-label" style="margin-bottom:10px">⚠️ Risky Clauses (${(d.risky_clauses||[]).length} found)</div>
+      ${(d.risky_clauses||[]).map(c=>`
+        <div class="clause-card ${c.risk_level.toLowerCase()}">
+          <div class="clause-title">
+            ${c.clause_title}
+            <span class="risk-${c.risk_level.toLowerCase()}" style="float:right;font-size:11px">${c.risk_level} Risk</span>
+          </div>
+          <div class="clause-why">⚠️ ${c.why_risky}</div>
+          <div class="clause-sug">💡 Suggestion: ${c.suggestion}</div>
+        </div>`).join('')}
+    </div>
+
+    <div class="grid">
+      <div class="sum-card">
+        <div class="sum-label" style="margin-bottom:8px">✅ Good Clauses</div>
+        ${(d.good_clauses||[]).map(c=>`
+          <div class="ri"><div class="rdot"></div><span style="font-size:12px">${c}</span></div>`).join('')}
+      </div>
+      <div class="sum-card">
+        <div class="sum-label" style="margin-bottom:8px">❌ Missing Clauses</div>
+        ${(d.missing_clauses||[]).map(c=>`
+          <div class="ri"><div class="rdot" style="background:var(--danger)"></div><span style="font-size:12px">${c}</span></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="sum-card" style="border-color:${oc}55">
+      <div class="sum-label">🏛️ Recommendation</div>
+      <div class="sum-val">${d.recommendation}</div>
+      <button class="speak-btn" style="margin-top:8px;display:inline-flex"
+        onclick="speak('${(d.recommendation||'').replace(/'/g,"\\'")}')">🔊 Listen</button>
+    </div>`;
+
+  document.getElementById('contractResults').innerHTML = html;
+  document.getElementById('contractResults').classList.add('show');
+}
+
+// ── KEYBOARD SHORTCUT ─────────────────────────────────────────
+document.getElementById('queryInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); analyze(); }
+});
+// ── AUTO SPEAK FUNCTION ──────────────────────────────
+function autoSpeak(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const chunks = splitTextChunks(text, 180);
+  let i = 0;
+  function speakNext() {
+    if (i >= chunks.length) return;
+    const u = new SpeechSynthesisUtterance(chunks[i]);
+    u.lang = langCodes[currentLang] || 'hi-IN';
+    u.rate = 0.85;
+    u.pitch = 1.0;
+    u.volume = 1.0;
+    u.onend = () => { i++; speakNext(); };
+    window.speechSynthesis.speak(u);
+    i++;
+  }
+  speakNext();
+}
+
+function splitTextChunks(text, maxLen) {
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  const chunks = [];
+  let current = "";
+  for (const s of sentences) {
+    if ((current + s).length > maxLen) {
+      if (current) chunks.push(current.trim());
+      current = s;
+    } else {
+      current += " " + s;
+    }
+  }
+  if (current.trim()) chunks.push(current.trim());
+  return chunks;
+}
+
+// Stop speaking when user starts typing
+document.getElementById('queryInput').addEventListener('focus', () => {
+  window.speechSynthesis.cancel();
+});
+
+// ── FILE UPLOAD HANDLER ───────────────────────────────────
+function handleFile(event) {
+  const file = event.target.files[0];
+  if (file) readFile(file);
+}
+
+function handleDrop(event) {
+  event.preventDefault();
+  document.getElementById('uploadArea').classList.remove('drag');
+  const file = event.dataTransfer.files[0];
+  if (file) readFile(file);
+}
+
+function readFile(file) {
+  const maxSize = 5 * 1024 * 1024; // 5MB max
+  if (file.size > maxSize) {
+    showStatus('sumStatus', '❌ File too large! Maximum size is 5MB.', 'err');
+    return;
+  }
+
+  document.getElementById('fileName').textContent = '📄 ' + file.name;
+  document.getElementById('fileSelected').style.display = 'flex';
+
+  const ext = file.name.split('.').pop().toLowerCase();
+
+  if (ext === 'txt') {
+    // Read text file directly
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      document.getElementById('sumInput').value = e.target.result;
+      showStatus('sumStatus', '✅ File loaded! Click Summarize.', 'ok');
+    };
+    reader.readAsText(file);
+
+  } else if (ext === 'pdf') {
+    showStatus('sumStatus', '📄 PDF selected. Text will be extracted automatically.', 'ok');
+    extractPDF(file);
+
+  } else if (ext === 'docx') {
+    showStatus('sumStatus', '📝 Word file selected. Text will be extracted.', 'ok');
+    extractDOCX(file);
+
+  } else {
+    showStatus('sumStatus', '❌ Unsupported file type. Use PDF, DOCX, or TXT.', 'err');
+  }
+}
+
+function clearFile() {
+  document.getElementById('fileInput').value = '';
+  document.getElementById('fileSelected').style.display = 'none';
+  document.getElementById('sumInput').value = '';
+  document.getElementById('fileName').textContent = '';
+}
+
+// Extract text from PDF using PDF.js
+async function extractPDF(file) {
+  try {
+    const pdfjsLib = await loadPDFJS();
+    const arrayBuffer = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+    let fullText = '';
+    for (let i = 1; i <= Math.min(pdf.numPages, 10); i++) {
+      const page = await pdf.getPage(i);
+      const content = await page.getTextContent();
+      fullText += content.items.map(item => item.str).join(' ') + '\n';
+    }
+    document.getElementById('sumInput').value = fullText;
+    showStatus('sumStatus', `✅ PDF loaded (${pdf.numPages} pages)! Click Summarize.`, 'ok');
+  } catch(e) {
+    showStatus('sumStatus', '❌ Could not read PDF. Try copy-pasting the text instead.', 'err');
+  }
+}
+
+// Load PDF.js library dynamically
+function loadPDFJS() {
+  return new Promise((resolve, reject) => {
+    if (window.pdfjsLib) { resolve(window.pdfjsLib); return; }
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    script.onload = () => {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      resolve(window.pdfjsLib);
+    };
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+// Extract text from DOCX using mammoth.js
+async function extractDOCX(file) {
+  try {
+    const mammoth = await loadMammoth();
+    const arrayBuffer = await file.arrayBuffer();
+    const result = await mammoth.extractRawText({ arrayBuffer });
+    document.getElementById('sumInput').value = result.value;
+    showStatus('sumStatus', '✅ Word file loaded! Click Summarize.', 'ok');
+  } catch(e) {
+    showStatus('sumStatus', '❌ Could not read Word file. Try copy-pasting the text.', 'err');
+  }
+}
+
+// Load Mammoth.js library dynamically
+function loadMammoth() {
+  return new Promise((resolve, reject) => {
+    if (window.mammoth) { resolve(window.mammoth); return; }
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js';
+    script.onload = () => resolve(window.mammoth);
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+// Press SPACE to stop voice
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && e.target !== document.getElementById('queryInput')) {
+    window.speechSynthesis.cancel();
+  }
+});
+
+// Click anywhere to stop voice
+document.addEventListener('click', () => {
+  window.speechSynthesis.cancel();
+});
+</script>
+</body>
+</html>
