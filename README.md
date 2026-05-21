@@ -1,2 +1,1 @@
-Legal help for every
-common Indian
+https://ml-project-two-nu.vercel.app/
